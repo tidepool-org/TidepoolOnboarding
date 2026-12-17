@@ -709,22 +709,26 @@ class OnboardingViewModel: ObservableObject, CGMManagerOnboarding, PumpManagerOn
 
 extension OnboardingViewModel: CompletionDelegate {
     func completionNotifyingDidComplete(_ object: CompletionNotifying) {
-        if object as? PumpManagerViewController != nil || object as? CGMManagerViewController != nil {
-            if let vc = object as? CGMManagerViewController {
-                // only dismiss the CGMManagerViewController
-                vc.dismiss(animated: true)
-            } else if let vc = object as? PumpManagerViewController,
-                      !sectionProgression.hasCompletedAllSections
-            {
-                // only dismiss the PumpManagerViewController
-                vc.dismiss(animated: true)
-            } else {
-                // dismiss out to the root view
-                dismissCurrentModal?()
-            }
-            deviceManagerOnboardingCompletion?(nil)
-            deviceManagerOnboardingCompletion = nil
+        // Casting `object` straight to `CGMManagerViewController` / `PumpManagerViewController` fails at
+        // runtime under Swift 6.4 (a class-constrained composition that repeats CompletionNotifying), so
+        // the class and the onboarding role are checked separately.
+        guard let vc = object as? UIViewController else { return }
+        let isCGMManagerViewController = object is CGMManagerOnboarding
+        let isPumpManagerViewController = object is PumpManagerOnboarding
+        guard isCGMManagerViewController || isPumpManagerViewController else { return }
+
+        if isCGMManagerViewController {
+            // only dismiss the CGMManagerViewController
+            vc.dismiss(animated: true)
+        } else if !sectionProgression.hasCompletedAllSections {
+            // only dismiss the PumpManagerViewController
+            vc.dismiss(animated: true)
+        } else {
+            // dismiss out to the root view
+            dismissCurrentModal?()
         }
+        deviceManagerOnboardingCompletion?(nil)
+        deviceManagerOnboardingCompletion = nil
     }
 }
 

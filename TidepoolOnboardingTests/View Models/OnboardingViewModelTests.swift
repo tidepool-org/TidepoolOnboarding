@@ -7,8 +7,10 @@
 //
 
 import XCTest
+import UIKit
 import TidepoolKit
 import LoopKit
+import LoopKitUI
 @testable import TidepoolOnboarding
 
 @MainActor
@@ -234,6 +236,48 @@ class OnboardingViewModelTests: XCTestCase {
         onboardingViewModel.updateLastAccessedDate()
         XCTAssertTrue(onboardingViewModel.sectionProgression.isStarted)
     }
+
+    // The setup view controller arrives as a `CompletionNotifying` existential; the completion must run
+    // for pump and CGM setup regardless of how the Swift runtime handles the composed casts.
+    func testPumpManagerViewControllerCompletionRunsDeviceCompletion() {
+        var completed = false
+        onboardingViewModel.deviceManagerOnboardingCompletion = { _ in completed = true }
+        let setupViewController: CompletionNotifying = MockPumpManagerSetupViewController()
+        onboardingViewModel.completionNotifyingDidComplete(setupViewController)
+        XCTAssertTrue(completed)
+        XCTAssertNil(onboardingViewModel.deviceManagerOnboardingCompletion)
+    }
+
+    func testCGMManagerViewControllerCompletionRunsDeviceCompletion() {
+        var completed = false
+        onboardingViewModel.deviceManagerOnboardingCompletion = { _ in completed = true }
+        let setupViewController: CompletionNotifying = MockCGMManagerSetupViewController()
+        onboardingViewModel.completionNotifyingDidComplete(setupViewController)
+        XCTAssertTrue(completed)
+        XCTAssertNil(onboardingViewModel.deviceManagerOnboardingCompletion)
+    }
+
+    func testUnrelatedCompletionDoesNotRunDeviceCompletion() {
+        var completed = false
+        onboardingViewModel.deviceManagerOnboardingCompletion = { _ in completed = true }
+        onboardingViewModel.completionNotifyingDidComplete(MockCompletionNotifying())
+        XCTAssertFalse(completed)
+        XCTAssertNotNil(onboardingViewModel.deviceManagerOnboardingCompletion)
+    }
+}
+
+fileprivate class MockPumpManagerSetupViewController: UIViewController, PumpManagerOnboarding, CompletionNotifying {
+    weak var pumpManagerOnboardingDelegate: PumpManagerOnboardingDelegate?
+    weak var completionDelegate: CompletionDelegate?
+}
+
+fileprivate class MockCGMManagerSetupViewController: UIViewController, CGMManagerOnboarding, CompletionNotifying {
+    weak var cgmManagerOnboardingDelegate: CGMManagerOnboardingDelegate?
+    weak var completionDelegate: CompletionDelegate?
+}
+
+fileprivate class MockCompletionNotifying: CompletionNotifying {
+    weak var completionDelegate: CompletionDelegate?
 }
 
 fileprivate extension TherapySettings {

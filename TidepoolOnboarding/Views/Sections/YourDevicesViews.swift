@@ -303,9 +303,9 @@ fileprivate struct YourDevicesMuteAppSounds: View {
             Segment(header: LocalizedString("How to Mute All App Sounds", comment: "Onboarding, Your Devices section, Mute Alerts view, segment 2, header")) {
                 PresentableImage("YourDevices_MuteSounds")
                 NumberedBodyTextList(
-                    LocalizedString("Go to Tidepool Loop Settings > Alert Management", comment: "Onboarding, Your Devices section, Mute Alerts view, segment 2, list, item 1"),
-                    LocalizedString("Tap Mute All App Sounds", comment: "Onboarding, Your Devices section, Mute All App Sounds view, segment 2, list, item 2"),
-                    LocalizedString("Set mute duration of up to 4 hours", comment: "Onboarding, Your Devices section, Mute All App Sounds view, segment 2, list, item 3")
+                    LocalizedString("Go to Tidepool Loop Settings > Alert Management.", comment: "Onboarding, Your Devices section, Mute Alerts view, segment 2, list, item 1"),
+                    LocalizedString("Tap Mute All App Sounds.", comment: "Onboarding, Your Devices section, Mute All App Sounds view, segment 2, list, item 2"),
+                    LocalizedString("Set mute duration of up to 4 hours.", comment: "Onboarding, Your Devices section, Mute All App Sounds view, segment 2, list, item 3")
                 )
             }
         }
@@ -332,7 +332,7 @@ fileprivate struct YourDevicesAppleHealthView: View {
             Paragraph(LocalizedString("If you prefer not to store this information in Apple Health, you can leave them toggled off and select Don’t Allow.", comment: "Onboarding, Your Devices section, Apple Health view, paragraph 3"))
                 .padding(.bottom)
             NumberedBodyTextList(
-                LocalizedString("Tap “Turn On All”", comment: "Onboarding, Your Devices section, Apple Health view, list, item 1"),
+                LocalizedString("Tap “Turn On All”.", comment: "Onboarding, Your Devices section, Apple Health view, list, item 1"),
                 LocalizedString("Tap “Allow” to grant Tidepool Loop permission.", comment: "Onboarding, Your Devices section, Apple Health view, list, item 2")
             )
         }
@@ -375,7 +375,7 @@ fileprivate struct YourDevicesManageAutomaticUpdates: View {
                 NumberedBodyTextList(
                     LocalizedString("Go to Settings > General > Software Updates.", comment: "Onboarding, Your Devices section, Manage Automatic Updates, segment 1, list, item 1"),
                     LocalizedString("Tap Automatic Updates.", comment: "Onboarding, Your Devices section, Manage Auomatic Updates, segment 1, list, item 2"),
-                    LocalizedString("Toggle off “Install iOS Updates”", comment: "Onboarding, Your Devices section, Manage Automatic Updates, segment 1, list, item 3")
+                    LocalizedString("Toggle off “Install iOS Updates”.", comment: "Onboarding, Your Devices section, Manage Automatic Updates, segment 1, list, item 3")
                 )
             }
         }
